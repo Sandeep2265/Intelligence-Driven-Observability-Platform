@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════
+# IDOP - Root Unified Docker Compose
+# Intelligence-Driven Observability Platform
+#
+# This compose file orchestrates the complete IDOP platform by
+# including services from each layer:
+#   - Vector Pipeline (Edge Agent)
+#   - Ingestion Layer (Aggregator, Envoy, Data Stores, Stream Processing)
+#   - ML Pipeline (Embeddings, Anomaly Detection)
+#   - Frontend (Developer Portal)
+#
+# Usage:
+#   make up          (start everything)
+#   make down        (stop everything)
+#   make logs        (tail all logs)
+#   make health      (health check)
+#
+# ═══════════════════════════════════════════════════════════════
+
+include:
+  - vector-pipeline/docker-compose.yml
+  - ingestion-layer/docker-compose.yml
+  - frontend/docker-compose.yml
+
+networks:
+  idop-net:
+    driver: bridge
+    name: idop-net
+
+volumes:
+  redpanda-data:
+  clickhouse-data:
+  milvus-etcd-data:
+  milvus-minio-data:
+  milvus-data:
+  ml-models:
+  flink-checkpoints:
+  prometheus-data:
+  grafana-data:
