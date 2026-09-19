@@ -47,16 +47,6 @@
                            └──────────────────────────────────────────────────────────────┘
 ```
 
-## Team
-
-| Member | Role | Components |
-|--------|------|------------|
-| Pakki Sai Kaushik | Core Ingestion & Upstream Sink | `SRC_GRPC`, `SINK_UPSTREAM`, mTLS |
-| Muvvala Sairam Suhas | Legacy Integration & Dynamic Config | `SRC_HTTP`, Legacy APIs, Hot-Reload |
-| Kasturi Sai Rishi, Gopi Charan | Categorization & Normalization | `T0`, `T1`, Edge Schema, Integration |
-| Krapa Sandeep | Security & PII Masking | `T2`, Regex, DPDPA/PCI Compliance |
-| Jakkala Naga Rohith Kumar | Resilience & Resource Limits | Buffers, Resource Limits, Chaos Tests |
-
 ## Repository Structure
 
 ```
